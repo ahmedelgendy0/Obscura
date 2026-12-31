@@ -1,0 +1,30 @@
+INCIDENT SUMMARY
+Ticket: INC-204518        Severity: High
+Prepared by: Mona Farouk
+Affected hosts: narnia, bluebird and x7-omega
+Alert: Suspicious PowerShell download followed by lateral movement (T1059.001, T1021.002)
+
+On 14 March the user k.adel opened Invoice_0314.docm on narnia (10.20.4.17). The macro started powershell.exe, which pulled a payload from hxxps://cdn-sync[.]top/upd/a1.bin (185.220.101.47).
+
+Within nine minutes the attacker moved from narnia to gondor using PsExec, then logged on to Falcon with the account svc_backup. A second beacon was seen on tarboosh, and Mona's MacBook Pro also reached the same address. We isolated bluebird at 09:41.
+
+Karim Adel called the help desk from +20 10 1234 5678 and confirmed he had entered his password on the fake page. The phishing mail came from billing@cdn-sync.top to karim.adel@nileretail.com. An AWS key, AKIAIOSFODNN7EXAMPLE, was found in the macro.
+
+LOG EXTRACT
+Mar 14 09:12:44 gondor sshd[2214]: Failed password for k.adel from 10.20.4.17 port 50122 ssh2
+Mar 14 09:14:02 kahraman kernel: device eth0 entered promiscuous mode
+EventID=4624 Computer=FALCON.nileretail.local TargetUserName=svc_backup IpAddress=10.20.4.17 LogonType=3
+EventID=5145 SubjectUserName=NILERETAIL\k.adel ShareName=\\tarboosh\finance$ ProcessName=C:\Users\k.adel\AppData\Local\Temp\a1.exe
+
+ASSETS
+Device          Owner           IP              Last seen
+narnia          Karim Adel      10.20.4.17      09:41
+sandouq-3       Hany Samir      10.20.7.30      10:02
+7KQ4M92         Finance team    10.20.7.44      10:05
+
+INDICATORS
+SHA256  9f2feb0f1ef425b292f2f94c0f3d5b1c7e2a4d6b8c0e1f3a5b7d9c1e3f5a7b9d
+CVE-2021-34527 was not exploited. Kahraman and zaatar still need patching.
+
+NEXT STEP
+The finance move, codenamed Yasmina, stays paused until Tuesday.

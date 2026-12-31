@@ -1,0 +1,30 @@
+INCIDENT SUMMARY
+Ticket: ID-01        Severity: High
+Prepared by: PERSON-01
+Affected hosts: HOST-01, HOST-02 and HOST-03
+Alert: Suspicious PowerShell download followed by lateral movement (T1059.001, T1021.002)
+
+On 14 March the user USER-01 opened Invoice_0314.docm on HOST-01 (IP-INT-01). The macro started powershell.exe, which pulled a payload from hxxps://DOMAIN-01/PATH-01 (IP-EXT-01).
+
+Within nine minutes the attacker moved from HOST-01 to HOST-04 using PsExec, then logged on to HOST-05 with the account USER-02. A second beacon was seen on HOST-06, and HOST-07 also reached the same address. We isolated HOST-02 at 09:41.
+
+PERSON-02 called the help desk from PHONE-01 and confirmed he had entered his password on the fake page. The phishing mail came from EMAIL-01 to EMAIL-02. An AWS key, SECRET-01, was found in the macro.
+
+LOG EXTRACT
+Mar 14 09:12:44 HOST-04 sshd[2214]: Failed password for USER-01 from IP-INT-01 port 50122 ssh2
+Mar 14 09:14:02 HOST-08 kernel: device eth0 entered promiscuous mode
+EventID=4624 Computer=HOST-05.DOMAIN-03 TargetUserName=USER-02 IpAddress=IP-INT-01 LogonType=3
+EventID=5145 SubjectUserName=DOMAIN-02\USER-01 ShareName=\\HOST-06\finance$ ProcessName=C:\Users\USER-01\AppData\Local\Temp\a1.exe
+
+ASSETS
+Device          Owner           IP              Last seen
+HOST-01          PERSON-02      IP-INT-01      09:41
+HOST-09       PERSON-03      IP-INT-02      10:02
+HOST-10         PERSON-04    IP-INT-03      10:05
+
+INDICATORS
+SHA256  9f2feb0f1ef425b292f2f94c0f3d5b1c7e2a4d6b8c0e1f3a5b7d9c1e3f5a7b9d
+CVE-2021-34527 was not exploited. HOST-08 and HOST-11 still need patching.
+
+NEXT STEP
+The finance move, codenamed NAME-01, stays paused until Tuesday.
