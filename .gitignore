@@ -1,0 +1,9 @@
+# Files saved by Obscura: never commit real reports or mappings
+obscura-mapping*.json
+masked-report*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
