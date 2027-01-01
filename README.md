@@ -113,7 +113,6 @@ flowchart LR
 ## Requirements
 
 - A current version of Chrome, Edge, Firefox or Safari
-- Node.js 18 or later, only to run the tests: `node --test`
 
 ## Privacy
 
